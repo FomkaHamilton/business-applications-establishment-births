@@ -808,3 +808,18 @@ The full pipeline was re-run before committing (see the commit message for the c
 Results will be logged here as they arrive. Fixes are labeled as made after the audit; none touches the locked 2023–2025 test window's specification.
 
 **AI-use record:** Claude (Opus 5.5, via Claude Code) made these changes and wrote this entry. Draft v2 itself was written by Claude on 2026-11-09 (Opus 5.5; the session's model was switched to Fable 5.1 late that evening, and the last edits may have been made under it). Not yet reviewed by the author.
+
+---
+
+## 2026-12-29: Public timestamp of the pre-registered forecasts posted
+
+The author posted the hash-only timestamp record as a public GitHub gist: https://gist.github.com/FomkaHamilton/a0463b8216da34346c66f056ba520eff
+
+- **Created:** 2026-12-29T17:40:31Z (GitHub's record), after BLS released 2026Q1 (28 October 2026) and before the 2026Q2 release (27 January 2027). One revision, so it has not been edited.
+- **Content:** identical to the prepared record (`manuscript/submission/prereg-timestamp.txt`, git-ignored) except for a trailing blank line. It gives the SHA-256 of both forecast files (re-verified against the committed files today: `8e0751c9…841fc` and `2fe32076…692a3f`) and the commits 7a36fe1, 9fb1904, fca1d5a and 4389f6b.
+- **What it protects:** 2026Q2 and 2026Q3 for both sets of forecasts. For 2026Q1, the timing evidence remains GitHub's push record (the repository was private then), as Section 8 of the draft says.
+- **Snapshot:** GitHub's API record of the gist, retrieved today, is saved as `outputs/live_forecasts/timestamp_gist_retrieved_2026-12-29.json`.
+- **Still to do:** fill the date and link into draft v2, Section 8 (placeholder "[date] ([link])"), together with the Phase 1 audit fixes.
+
+**AI-use record:** the author posted the gist. Claude (Opus 5.5, via Claude Code) prepared its text, checked it against the file and the API record, and wrote this entry.
+
