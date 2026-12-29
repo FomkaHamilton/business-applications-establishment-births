@@ -64,3 +64,15 @@ This is a judgment call, not a certainty. If the Phase 1 literature review for C
 - The root README and the Project 1 research plan now point to AI_USE.md.
 
 **AI-use record:** Claude (Opus 5.5, via Claude Code) drafted AI_USE.md and made the changes. Not yet reviewed by the author.
+
+---
+
+## 2026-12-29: Repository renamed and dedicated to Project 1
+
+**Decision (the author's, 2026-12-29):** one repository per project. This repository becomes Project 1's and is renamed from `DataScienceAndEconResearch` to `business-applications-establishment-births`. Project 2 (SIPP) will have its own repository when it starts.
+
+- The commit history is unchanged, because the pre-registration records cite commit IDs. GitHub redirects the old URL.
+- The project's files stay under `projects/p1-bfs-establishment-births/`, so that paths cited in the pre-analysis plan, its addenda and the logs remain valid.
+- The root README now describes Project 1 only; `CITATION.cff`, the data availability statement in draft v2 and the download scripts' User-Agent use the new name. Draft v1 is left as written (superseded).
+
+**AI-use record:** Claude (Opus 5.5, via Claude Code) renamed the repository at the author's instruction and made these edits. Not yet reviewed by the author.

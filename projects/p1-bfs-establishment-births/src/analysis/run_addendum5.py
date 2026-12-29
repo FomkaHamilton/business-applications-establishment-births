@@ -307,6 +307,29 @@ def item_d(test: pd.DataFrame, over: pd.DataFrame, b_table: pd.DataFrame) -> Non
 
 # ---------------------------------------------------------------- E
 
+def pbf_vs_actual(bfs: pd.DataFrame, pbf: pd.DataFrame, states: list[str]) -> None:
+    """Descriptive check behind item E's caveat (Addendum 5, implementation note 5):
+    the file holds projections even for months whose actual formations within
+    four quarters (BF_BF4Q) are published. Where both exist, compare them."""
+    act = bfs[(bfs["series"] == "BF_BF4Q") & (bfs["seasonal_adj"] == NSA) & bfs["geo"].isin(states)]
+    both = (pbf.merge(act, on=["geo", "year", "month"], suffixes=("_pbf", "_bf4q"))
+            .dropna(subset=["value_pbf", "value_bf4q"]))
+    both = both[both["value_bf4q"] > 0]
+    ratio = both["value_pbf"] / both["value_bf4q"]
+    ym = both["year"] * 100 + both["month"]
+    out = pd.DataFrame([{
+        "n_state_months": len(both), "first_month": int(ym.min()), "last_month": int(ym.max()),
+        "share_exactly_equal": float((both["value_pbf"] == both["value_bf4q"]).mean()),
+        "median_ratio_projected_to_actual": float(ratio.median()),
+        "p05_ratio": float(ratio.quantile(0.05)), "p95_ratio": float(ratio.quantile(0.95)),
+    }])
+    out.to_csv(TABLE_DIR / "a5_E_pbf_vs_actual_formations.csv", index=False)
+    r = out.iloc[0]
+    print(f"\n[E] projections vs. actual formations, {r['n_state_months']:,} state-months "
+          f"{r['first_month']}-{r['last_month']}: exactly equal {100 * r['share_exactly_equal']:.1f}%, "
+          f"median ratio {r['median_ratio_projected_to_actual']:.3f}")
+
+
 def item_e(nsa: pd.DataFrame, states: list[str], eval_q: list[int], over: pd.DataFrame) -> pd.DataFrame:
     bfs = pd.read_csv(PROCESSED_DIR / "bfs_state_applications.csv")
     # The same construction applied to all applications must reproduce the
@@ -318,6 +341,7 @@ def item_e(nsa: pd.DataFrame, states: list[str], eval_q: list[int], over: pd.Dat
         if not (a.isna().equals(b.isna()) and np.nanmax(np.abs(a - b)) < 1e-12):
             raise RuntimeError(f"Quarterly construction does not reproduce BA_BA_yoy_lag{h}")
     pbf = bfs[(bfs["series"] == "BF_PBF4Q") & (bfs["seasonal_adj"] == NSA) & bfs["geo"].isin(states)]
+    pbf_vs_actual(bfs, pbf, states)
     lags = quarterly_yoy_lags(pbf, "PBF")
     df = nsa.merge(lags, on=KEYS, how="left")
     for h in BFS_LAGS:
@@ -465,7 +489,8 @@ def item_g3(test: pd.DataFrame) -> None:
     rev = t.loc[t["year"] == 2025, "births_yoy_new"] - t.loc[t["year"] == 2025, TARGET]
     print(f"\n[G3] Target definition reproduced (max diff {gap_def:.1e}). 2023-24 targets, "
           f"Oct 14 vs Oct 28 release: max abs difference {gap:.2e}. 2025 targets revised by "
-          f"{rev.abs().mean():.4f} on average (max {rev.abs().max():.4f}) in log points.")
+          f"{100 * rev.abs().mean():.2f} log points on average in absolute value "
+          f"(max {100 * rev.abs().max():.2f}).")
     rows = []
     for m in [x for x in TEST_MODELS if x != "benchmark"]:
         out = {"model": m}

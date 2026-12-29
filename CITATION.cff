@@ -7,14 +7,13 @@ authors:
     family-names: Hamilton
     affiliation: Independent Researcher
     orcid: "https://orcid.org/0009-0003-4603-3481"
-repository-code: "https://github.com/FomkaHamilton/DataScienceAndEconResearch"
+repository-code: "https://github.com/FomkaHamilton/business-applications-establishment-births"
 license: MIT
 abstract: >-
   Code, processed data and outputs that reproduce every table and figure in
-  "Business Applications as a Leading Indicator of New Establishments: Evidence
-  from U.S. States That the Relationship Changed After 2020", together with the
-  pre-analysis plan, its addenda, and the pre-registered live forecasts for
-  2026Q1-Q3.
+  "When Do Business Applications Help Forecast New Establishments? Evidence
+  from U.S. States, 2010-2025", together with the pre-analysis plan, its
+  addenda, and the pre-registered live forecasts for 2026Q1-Q3.
 keywords:
   - business formation
   - business applications

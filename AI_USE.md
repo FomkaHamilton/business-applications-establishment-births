@@ -4,7 +4,7 @@ The research in this repository was carried out with substantial help from an AI
 
 ## Tools
 
-Claude (Anthropic), used through Claude Code, a command-line tool that can read and edit files in the repository and run code. Models: Claude Opus 5.5 and Claude Sonnet 5 (October–November 2026). One read-only data check ran on Claude Fable 5.1 and changed no file. Each research-log entry names the model used.
+Claude (Anthropic), used through Claude Code, a command-line tool that can read and edit files in the repository and run code. Models: Claude Opus 5.5, Claude Sonnet 5 and Claude Fable 5.1 (October–December 2026). Each research-log entry names the model used.
 
 ## What the AI assistant did
 

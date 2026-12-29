@@ -776,3 +776,35 @@ All of these analyses were computed after the main results had been seen, so if 
 - **Who did the work:** Claude (Opus 5.5, via Claude Code) wrote and ran the scripts, checked the results against the audit's independent calculations, and wrote this entry.
 - **One exception:** an earlier read-only data check in this working session ran on Claude Fable 5.1, while the session's model was briefly switched; it changed no file.
 - **Review status:** not yet reviewed by the author.
+
+---
+
+## 2026-12-29: Draft v2 committed as the pre-audit baseline; Phase 1 audit begins
+
+**The author's decisions** (in chat, 2026-12-28 and 2026-12-29):
+
+- finish Project 1 before starting Project 2, in three phases: (1) substance (data, analysis and findings accurate and defensible), (2) writing and formatting, calibrated against example papers the author will supply, (3) authorship and AI disclosure at submission;
+- dedicate this repository to Project 1 and rename it `business-applications-establishment-births` (done 2026-12-29); Project 2 gets its own repository when it starts;
+- commit draft v2 as written, as the baseline for the audit;
+- run the Phase 1 audit.
+
+**What this commit records.** Draft v2 (`manuscript/draft_v2.md`) as written on 2026-11-09, before its planned number trace and review. Committed unchanged except for the repository URL in the data availability statement. The other changes, all made on 2026-11-09 and not committed then:
+
+- `run_addendum5.py`: a descriptive check behind item E's caveat (`pbf_vs_actual`, writing `outputs/tables/a5_E_pbf_vs_actual_formations.csv`: across 11,322 state-months from 2004-07 to 2022-12, Census's projected formations equal the published actual formations in 1.3% of cases, with a median ratio of 0.858); and a corrected unit in the G3 console message (log points × 100).
+- The project README points to draft v2.
+- `AI_USE.md` lists the models used through December 2026.
+
+The full pipeline was re-run before committing (see the commit message for the check's result).
+
+**The Phase 1 audit, as agreed with the author:**
+
+1. an independent rebuild of the headline results from the raw data and the written specification, without the project's code;
+2. a check of the data against the sources, including revisions since the 14 October retrieval;
+3. a trace of every number in draft v2 to an output file;
+4. a code review of the scripts added on 2026-11-09;
+5. a referee-style review of draft v2 by a reviewer who has not seen the project's reasoning;
+6. guided review sessions with the author.
+
+Results will be logged here as they arrive. Fixes are labeled as made after the audit; none touches the locked 2023–2025 test window's specification.
+
+**AI-use record:** Claude (Opus 5.5, via Claude Code) made these changes and wrote this entry. Draft v2 itself was written by Claude on 2026-11-09 (Opus 5.5; the session's model was switched to Fable 5.1 late that evening, and the last edits may have been made under it). Not yet reviewed by the author.

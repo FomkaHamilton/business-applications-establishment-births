@@ -21,4 +21,4 @@ def user_agent() -> str:
             "(Census and BLS ask automated clients to identify themselves). It can be "
             "set in a .env file at the repository root, which git ignores."
         )
-    return f"DataScienceAndEconResearch/0.1 (independent research project; contact: {contact})"
+    return f"business-applications-establishment-births/0.1 (independent research project; contact: {contact})"

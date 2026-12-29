@@ -1,8 +1,8 @@
 # Project 1: Business Applications and State Establishment Births
 
-**Status (2026-11-09):** data acquisition, exploratory analysis, the pre-analysis plan and Addenda 1–5, the primary evaluation, the robustness analyses, and the RQ2 and RQ4 analyses are complete. Manuscript draft v1, with 7 figures, is in [manuscript/draft_v1.md](manuscript/draft_v1.md); it is being revised into draft v2 after a pre-submission audit. The pre-registered live forecasts for 2026Q1 were scored after BLS published the data on 2026-10-28; 2026Q2 and 2026Q3 follow when published (2026Q2 is scheduled for 27 January 2027).
+**Status (2026-11-09):** data acquisition, exploratory analysis, the pre-analysis plan and Addenda 1–5, the primary evaluation, the robustness analyses, and the RQ2 and RQ4 analyses are complete. Manuscript draft v2, revised after a pre-submission audit, is in [manuscript/draft_v2.md](manuscript/draft_v2.md); draft v1 is kept for reference. The pre-registered live forecasts for 2026Q1 were scored after BLS published the data on 2026-10-28; 2026Q2 and 2026Q3 follow when published (2026Q2 is scheduled for 27 January 2027).
 
-Paper title (draft v1): *Business Applications as a Leading Indicator of New Establishments: Evidence from U.S. States That the Relationship Changed After 2020*. The title and framing are being revised for draft v2 ([Addendum 5](pre_analysis_plan_addendum_5.md), item H). Target journal: *Journal of Forecasting*.
+Paper title (draft v2): *When Do Business Applications Help Forecast New Establishments? Evidence from U.S. States, 2010–2025*. Draft v1's title and framing ("the relationship changed after 2020") were revised following [Addendum 5](pre_analysis_plan_addendum_5.md), item H. Target journal: *Journal of Forecasting*.
 
 Full design: [research_question.md](research_question.md); binding specification: [pre_analysis_plan.md](pre_analysis_plan.md) and its addenda. Program-level context: [../../roadmap/02_project1_research_plan.md](../../roadmap/02_project1_research_plan.md) (the original proposal, now superseded) and [../../roadmap/sources_verified_2026-10-14.md](../../roadmap/sources_verified_2026-10-14.md).
 
@@ -39,7 +39,7 @@ Each phase ends with a gate: a check, stated in advance in the [research plan](.
 | 7. Secondary and exploratory questions | RQ2 done via [Addendum 2](pre_analysis_plan_addendum_2.md) ([findings](literature/rq2_findings.md)); RQ4 done via [Addendum 4](pre_analysis_plan_addendum_4.md) ([findings](literature/rq4_findings.md)). Revision analyses done via [Addendum 5](pre_analysis_plan_addendum_5.md) (`src/analysis/run_addendum5.py`; tables `outputs/tables/a5_*.csv`). |
 | 7b. Live forecasts | Forecasts for 2026Q1–Q3 pre-registered via [Addendum 3](pre_analysis_plan_addendum_3.md) (commit 7a36fe1, tag `prereg-live-forecasts-2026`). 2026Q1 scored on 2026-11-04 ([evaluation](outputs/live_forecasts/evaluation_2026-11-04.csv)): applications again did not improve forecasts (H1 consistent with the paper), and estimating without 2020–22 helped (H2 supported). 2026Q2–Q3 to follow. Forecasts for 2026Q2–Q3 from Census's projected business formations pre-registered via [Addendum 5](pre_analysis_plan_addendum_5.md), item F (tag `prereg-live-forecasts-pbf-2026q2q3`; hypothesis H3). |
 | 8. Reproducibility audit | Passed 2026-10-15. A fresh clone at commit a131fb8, with the pinned environment and one command, reproduced all 31 tables committed at the time (maximum difference 1.1e-14) and all 6 figures. A second fresh-clone audit on 2026-11-04 (commit 0115b2f) passed with 36 tables and 21 figure files (7 analysis figures, plus 7 manuscript figures in PNG and PDF), the figures byte for byte. See [Reproduce](#reproduce). |
-| 9. Drafting | In progress. Draft v1 with 7 figures: [manuscript/draft_v1.md](manuscript/draft_v1.md). |
+| 9. Drafting | In progress. Draft v2 (2026-11-09; 6 figures and 5 tables in the main text, plus an appendix): [manuscript/draft_v2.md](manuscript/draft_v2.md). Awaiting the author's review and rewrite. Draft v1: [manuscript/draft_v1.md](manuscript/draft_v1.md). |
 | 10. Submission | Not started |
 
 ## Reproduce
@@ -88,7 +88,7 @@ python src/analysis/export_live_actuals.py data/raw/bed/<date>
 
 The first command downloads the release. The second and third score the frozen forecasts with the pre-registered rules: Addendum 3's (`outputs/live_forecasts/evaluation_<date>.csv`), and, from 2026Q2, Addendum 5's (`evaluation_pbf_<date>.csv`). The last saves the state-level actual values that Figure 7 shows.
 
-**Word version of the manuscript.** The Markdown file `manuscript/draft_v1.md` is the master copy. To build a Word version (written to the git-ignored `manuscript/submission/` folder), run `pip install -r requirements-manuscript.txt` from the repository root, then `python projects/p1-bfs-establishment-births/manuscript/build_docx.py`.
+**Word version of the manuscript.** The Markdown file `manuscript/draft_v2.md` is the master copy. To build a Word version (written to the git-ignored `manuscript/submission/` folder), run `pip install -r requirements-manuscript.txt` from the repository root, then `python projects/p1-bfs-establishment-births/manuscript/build_docx.py`.
 
 ## AI-use record
 
