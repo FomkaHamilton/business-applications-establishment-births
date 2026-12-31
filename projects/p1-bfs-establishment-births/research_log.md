@@ -823,3 +823,36 @@ The author posted the hash-only timestamp record as a public GitHub gist: https:
 
 **AI-use record:** the author posted the gist. Claude (Opus 5.5, via Claude Code) prepared its text, checked it against the file and the API record, and wrote this entry.
 
+
+---
+
+## 2026-12-29: Phase 1 audit results
+
+Five independent reviews of draft v2 at commit 4389f6b, each by a separate AI agent without the project's reasoning (the rebuild also without the project's code). The full condensed findings are kept outside the repository (`manuscript/submission/`, git-ignored), together with the 590-row number-trace ledger.
+
+**Verdict.** The data, the code and the reported numbers are sound; the design and the paper's claims need work.
+
+1. **Independent rebuild** (from the raw files and the written specification only): the analysis panel matches the committed one exactly (8,772 rows). Benchmark RMSE 0.17981 and all applications at h = 3 0.17836 (gain +1.60%; Clark–West p = 0.076 two-way, 0.071 wild bootstrap); period gains, the no-change comparison and the state-versus-national result reproduce. It also computed (these are the "Already seen" items of Addendum 6):
+   - Tennessee's 2023Q3 births (1,599, against about 6,000–8,000 in other quarters) drive the test-window result: dropping Tennessee turns the h = 3 gain into −0.16%; leaving out any one state gives −0.16% to +2.33%, any one quarter −0.30% to +3.62%; the top 5% of observations account for 50% of the benchmark's squared error;
+   - "h" is a lag of the predictor at a common forecast origin, not a forecast horizon; a three-quarter-ahead design gives +0.09% in 2010–19 and +5.11% in 2023–25;
+   - the benchmark's autoregressive order (lags 3–5) is not written in the plan; results under orders 1–4;
+   - Newey–West tests on the quarterly cross-state means (h = 3: p = 0.097; with the HLN correction and t(11), 0.189);
+   - winsorization bounds are stored to 4 decimal places, not the plan's 3.
+2. **Data check:** all six raw-file checksums match; the processed files rebuild from the raw files with no mismatches. Census's annual update (12 November 2026) revised BFS from 2022 on, and revised Census's projected formations back to 2004 (the draft says this is not documented). Census notices not disclosed in the draft: the December 2024 surge in Oregon and Washington applications (they rank 1–2 of 51 in 2024Q4–2025Q2), and IRS EIN outages affecting late December 2024 / early January 2025 and late December 2025 / early January 2026. MANIFEST gaps (24 BED lookup files without hashes; a stale file size).
+3. **Number trace:** of 590 numerical statements in draft v2, 534 match an output file, 23 are correctly derived, 10 match after rounding, 15 do not match and 8 have no source in the repository. All table cells match. Mismatches include "0.008 log points" (should be 0.8, line 402), the BED start date (1993Q2), and several qualitative overstatements (lines 69, 71, 333, 335; claims that analyses were listed before they were run, lines 80, 185, 475; "one command regenerates every table", lines 82, 522). Not found: a record of the third fresh-clone audit (at ea77cd2, 2026-11-09).
+4. **Code review** of the scripts added on 2026-11-09 and the inference helpers: every Addendum 5 table recomputed independently (to 1e-12), both frozen forecast files re-derived, both live scorers run on a simulated January 2027 release. No reported number changes. Findings: the machine-learning models were tuned with labels through 2022Q4, while the real-time rule allows labels through 2022Q2 at the first test origin (re-tuned: elastic net gain +2.31% → +1.45%, bootstrap p 0.048 → 0.057); latent issues that do not affect reported numbers (non-positive two-way variance; Holm counting missing p-values; frozen-file guards compare numeric columns only; a Newey–West variance across a gap).
+5. **Referee-style review** (a reviewer briefed as for the Journal of Forecasting): major revision, with a risk of desk rejection as written. Main points: the over-time pattern rests largely on 2021Q2 (about 82% of the 2010–25 net h = 3 gain) and may be a base effect; the benchmark is weak (squared bias about 19% of its MSE in 2023–25, 10% in 2010–19; the cross-state mean error is about 20% of MSE in 2010–19, 23% in 2023–25, 60% in 2020–21), omits timely indicators, and has no true horizons; the pooled panel test and the Model Confidence Set named in the plan were not run; the paper overstates how much was specified in advance; the narrower series and Census's projections may contain later information; the state-versus-national result deserves a direct test (relative-error comparison, 2010–19, h = 0: state −1.0%, national +0.4%).
+
+A literature check verified every reference the referee cited and found two citation corrections (the Stock and Watson 2003 DOI; Chiang, Hansen and Sasaki is now in REStat, advance online) and a published replication that must be cited with Farmer, Schmidt and Timmermann (2023). A feasibility check established which real-time data exist (state BFS vintages on ALFRED, usable from target quarter 2019Q2; no state BED vintages; state payroll employment for months 1–2 of the quarter and QCEW for quarter t − 2 at the forecast date).
+
+**Decisions (author, 2026-12-29):** address every substantive point (streams A–G); keep the pre-registered results primary and report the new designs as not pre-specified, on all periods; submit as soon as possible, March 2027 at the latest. The new analyses are specified in Addendum 6 before they are run.
+
+**AI-use record:** the five reviews, the literature check and the feasibility check were done by Claude subagents (Opus 5.5, via Claude Code); Claude condensed their reports and wrote this entry. Not yet reviewed by the author.
+
+---
+
+## 2026-12-31: Addendum 6 approved and committed
+
+The author approved `pre_analysis_plan_addendum_6.md` (drafted 2026-12-29) on 2026-12-31. It is committed and pushed before any of its analyses is run. It specifies: completion of the plan's pooled panel tests and Model Confidence Set (B); robustness of the over-time pattern (quarter decomposition, Fluctuation test, targets without the 2020 base effect, data-quality exclusions, 2008–09) (C); a benchmark suite, timely indicators, true horizons and joint lags (D); current and real-time BFS vintages and national BED revisions (E); direct tests of state versus national information (F); and code fixes that do not change reported numbers (G). Its decision rules R1–R5 fix, in advance, how the results will be worded.
+
+**AI-use record:** Claude (Opus 5.5, via Claude Code) drafted the addendum and wrote this entry; the author approved it.
