@@ -856,3 +856,21 @@ A literature check verified every reference the referee cited and found two cita
 The author approved `pre_analysis_plan_addendum_6.md` (drafted 2026-12-29) on 2026-12-31. It is committed and pushed before any of its analyses is run. It specifies: completion of the plan's pooled panel tests and Model Confidence Set (B); robustness of the over-time pattern (quarter decomposition, Fluctuation test, targets without the 2020 base effect, data-quality exclusions, 2008–09) (C); a benchmark suite, timely indicators, true horizons and joint lags (D); current and real-time BFS vintages and national BED revisions (E); direct tests of state versus national information (F); and code fixes that do not change reported numbers (G). Its decision rules R1–R5 fix, in advance, how the results will be worded.
 
 **AI-use record:** Claude (Opus 5.5, via Claude Code) drafted the addendum and wrote this entry; the author approved it.
+
+---
+
+## 2026-12-31: Addendum 6, item F (state versus national information)
+
+Run as specified (`src/analysis/run_addendum6_f.py`; tables `a6_F1`, `a6_F2`, `a6_F4`, `a6_F5`). F3 is run with item D, since it builds on benchmark D1(f). Target quarters 2010Q1–2025Q4, 51 states.
+
+- **F1 (state deviation given national application growth, Clark–West):** not significant under the conservative reading in 2010–19 or 2023–25 at lead 0 or 3. Gains: lead 0 +0.17% (2010–19; wild bootstrap p 0.225, fixed-b p 0.270) and −0.39% (2023–25); lead 3 −0.12% and −0.02%. In 2020–21 the p-values are near 0.05 but no test passes both (lead 0: fixed-b 0.032, bootstrap 0.051; lead 3: bootstrap 0.027, fixed-b 0.070).
+- **F2 (relative errors, demeaned by the cross-state mean each quarter):** state applications have higher relative squared error than national applications in every period at both leads (−0.5% to −6.5%); the national model is significantly better under the conservative reading in 2020–21 at lead 3.
+- **F4 (state-specific slopes, linear mixed model):** no gain over the pooled model in 2010–19 or 2023–25; significantly worse in 2020–21 at lead 3. Two lead-0 origins (2010Q1, 2010Q4) did not converge and used the pooled forecast, as pre-stated before the run.
+- **F5:** the cross-state mean error is 20% of benchmark MSE in 2010–19, 60% in 2020–21 and 23% in 2023–25 (matching the audit's "already seen" values).
+- **Decision rule R4:** both conditions hold; "the information is national" is retained.
+
+Implementation choices not dictated by the addendum (to be listed in the paper): MSE and MAE reported alongside Clark–West; no Holm adjustment (no family specified); F2 uses squared/absolute error only (Clark–West's adjustment does not apply to demeaned forecasts); F4 uses REML with a random slope only (a random state intercept is not identified alongside state indicators); 2020–21 rows carry the full inference set, and the paper will report only the t(G−1) and pooled-test p-values for that period, as item B3 says.
+
+**Verification:** an independent agent recomputed F1, F2 and F5 from the committed inputs with its own code (identical to machine precision) and F4 with an exact REML estimator (gains within 0.003 percentage points; no flag changes). It noted that the pre-stated "boundary" threshold does not detect boundary solutions with statsmodels' optimizer (exact REML puts the slope variance at zero at eight early lead-0 origins), so the paper will not claim none occurred; and that the conservative flag does not encode direction for two-sided tests, so every reported flag is read with its sign.
+
+**AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analysis and the verification; Claude wrote this entry. Not yet reviewed by the author.
