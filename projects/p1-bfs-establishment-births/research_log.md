@@ -911,3 +911,20 @@ Choices not dictated by the addendum (to be listed in the paper): the national s
 **Verification:** independent agents recomputed the key numbers of both items with their own code (machine precision, except simulated fixed-b p-values within Monte Carlo error) and reviewed both scripts against the addendum. Verifier findings recorded in the dated notes of Addendum 6. The C verifier also checked the eight-quarter design for look-ahead by refitting with all births after t − 3 removed at every origin: forecasts unchanged.
 
 **AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analyses and the verifications; Claude made the post-review fixes and wrote this entry. Not yet reviewed by the author.
+
+---
+
+## 2026-12-31: Addendum 6, item D (benchmarks, timely indicators, true horizons) and F3
+
+Run as specified, with the strongest simple benchmark fixed beforehand (commit 4a8311a) and the phase-2 implementation choices written down before any phase-2 model was run (`src/analysis/run_addendum6_d.py`; tables `a6_D1_comparisons`, `a6_D2_*`, `a6_D3_*`, `a6_D4_*`, `a6_F3_*`, `a6_D_*`).
+
+- **Decision rule R1:** in 2023–25, all applications show no significant gain (conservative reading) at h = 0 or 3 against the original benchmark (Clark–West fixed-b p 0.491 and 0.155) or against the strongest simple benchmark (f) (gains 3.0% and 8.1%; wild bootstrap p 0.097 and 0.080; fixed-b p 0.188 and 0.143). Minimum detectable gains: 7.3% / 11.6% (original), 5.9% / 11.5% ((f)). **R1 holds: the paper states that applications did not improve test-window forecasts.**
+- **Benchmark suite:** against the rolling-window benchmark (c) alone, applications show significant 2023–25 gains (Clark–West 7.4% at h = 0 and 15.0% at h = 3). Adding applications to (f) lowers 2010–19 accuracy (−7.5% and −19.0%); the verification traced this to the shorter training sample of (f)'s national equation once applications are included (Addendum 6, dated note 7), concentrated in 2010 and 2012.
+- **Timely indicators (D2):** the rich benchmark ((f) plus CES months 1–2 and QCEW) is 34.6% less accurate than (f) in 2023–25 and 37.9% in 2010–19, because its national equation forecast national births growth of about +10% in 2023 (actual −5% to −9%), following QCEW establishment growth. Applications added to it give significant Clark–West gains in 2023–25; these are not R1 inputs (dated note 9).
+- **True horizons (D3), decision rule R3:** significant Clark–West gains in 2010–19 for all applications at one and two quarters ahead (+12.0%, +5.2%) and for high-propensity applications at one to three quarters ahead (+18.3%, +16.2%, +10.2%); on squared error only high-propensity applications at one quarter ahead (+10.6%). None in 2023–25. **R3 applies: the paper reports the 2010–19 true-horizon gains in the main text.**
+- **Joint leads (D4):** Clark–West 17.6% in 2010–19 (significant); 7.6% in 2023–25 (not).
+- **F3:** (f) with national applications is more accurate than the pooled state-applications model in 2023–25 (+11.4% at h = 3, significant; +13.6% at h = 0, not significant because the fixed-b statistic falls just short of the polynomial critical value).
+
+**Verification:** an independent agent rebuilt every forecast with its own code (agreement within 1e-14), checked the indicators and the QCEW release dates against BLS's calendar, found no look-ahead and no coding error, and explained both surprising results (above). Its labelling findings were fixed before commit (decision-rule table labels; dated notes 7–9); a re-run reproduced every number. New raw data (git-ignored): national CES added to `data/raw/ces/2026-12-31/`.
+
+**AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analysis and the verification; Claude made the labelling fixes and wrote this entry. Not yet reviewed by the author.

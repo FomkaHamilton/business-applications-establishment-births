@@ -1,0 +1,12 @@
+model,nat_train_n_first_origin,nat_params
+f+NAT0,16,8
+f+BA0,16,8
+f_ss0,16,7
+f+NAT3,13,8
+f+BA3,13,8
+f_ss3,13,7
+rich,14,9
+rich+BA0,14,10
+rich+HBA0,14,10
+rich+BA3,13,10
+rich+HBA3,13,10

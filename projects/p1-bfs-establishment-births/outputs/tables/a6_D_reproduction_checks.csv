@@ -1,0 +1,6 @@
+model,committed,n,max_abs_diff
+orig+BA0,rq2_predictions.csv:pred_BA_h0,3264,9.974659986866641e-17
+orig+BA3,rq2_predictions.csv:pred_BA_h3,3264,9.963817965141786e-17
+orig+NAT0,a5_G1_predictions.csv:pred_NAT_h0,3264,9.974659986866641e-17
+orig+NAT3,a5_G1_predictions.csv:pred_NAT_h3,3264,9.974659986866641e-17
+f (re-generated),a6_D1_benchmark_predictions.csv:pred_f,3264,9.93129189996722e-17
