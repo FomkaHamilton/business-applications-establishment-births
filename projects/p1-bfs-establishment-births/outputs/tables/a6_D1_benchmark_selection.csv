@@ -1,0 +1,8 @@
+benchmark,description,n,n_quarters,mse_2010_19,candidate,selected,mse_pct_of_orig
+orig,"original benchmark (own lags 3-5, state + quarter indicators)",2040,40,0.02296670733597214,False,False,100.0
+a,no-change (zero YoY change),2040,40,0.022844267499695974,True,False,99.4668811924799
+b,benchmark without state indicators,2040,40,0.021865725015261035,True,False,95.20618125791734
+c,"benchmark, rolling window of the 20 most recent target quarters <= t-3",2040,40,0.02279994258642559,True,False,99.27388481462751
+d,"benchmark, training labels with target quarter in 2020-2022 excluded",2040,40,0.022966707335972145,True,False,100.00000000000004
+e,AR order p in 1-4 by BIC at each origin (own lags 3..3+p-1),2040,40,0.023303416797109372,True,False,101.46607633480771
+f,"two-step: national AR (lags 3-5, quarter ind.) + benchmark on state deviations",2040,40,0.020424701771956336,True,True,88.9317805690225

@@ -1,0 +1,99 @@
+data_year,data_quarter,news_release_date,archive_file,calendar_news_release_date,calendar_full_data_date,release_date_used,source_used,archive_vs_calendar_news_date_agree
+2003,1,2003-10-31,cewqtr_10312003,,,2003-10-31,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10312003),
+2003,2,2004-01-07,cewqtr_01072004,,,2004-01-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01072004),
+2003,3,2004-04-06,cewqtr_04062004,,,2004-04-06,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04062004),
+2003,4,2004-07-08,cewqtr_07082004,,,2004-07-08,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07082004),
+2004,1,2004-10-26,cewqtr_10262004,,,2004-10-26,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10262004),
+2004,2,2005-01-11,cewqtr_01112005,,,2005-01-11,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01112005),
+2004,3,2005-04-14,cewqtr_04142005,,,2005-04-14,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04142005),
+2004,4,2005-07-19,cewqtr_07192005,,,2005-07-19,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07192005),
+2005,1,2005-10-20,cewqtr_10202005,,,2005-10-20,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10202005),
+2005,2,2006-01-11,cewqtr_01112006,,,2006-01-11,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01112006),
+2005,3,2006-04-12,cewqtr_04122006,,,2006-04-12,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04122006),
+2005,4,2006-07-26,cewqtr_07262006,,,2006-07-26,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07262006),
+2006,1,2006-10-26,cewqtr_10262006,,,2006-10-26,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10262006),
+2006,2,2007-01-11,cewqtr_01112007,,,2007-01-11,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01112007),
+2006,3,2007-04-11,cewqtr_04112007,,,2007-04-11,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04112007),
+2006,4,2007-07-25,cewqtr_07252007,,,2007-07-25,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07252007),
+2007,1,2007-10-18,cewqtr_10182007,,,2007-10-18,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10182007),
+2007,2,2008-01-17,cewqtr_01172008,,,2008-01-17,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01172008),
+2007,3,2008-04-09,cewqtr_04092008,,,2008-04-09,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04092008),
+2007,4,2008-07-24,cewqtr_07242008,,,2008-07-24,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07242008),
+2008,1,2008-10-17,cewqtr_10172008,,,2008-10-17,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10172008),
+2008,2,2009-01-13,cewqtr_01132009,,,2009-01-13,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01132009),
+2008,3,2009-04-08,cewqtr_04082009,,,2009-04-08,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04082009),
+2008,4,2009-07-21,cewqtr_07212009,,,2009-07-21,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07212009),
+2009,1,2009-10-16,cewqtr_10162009,,,2009-10-16,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10162009),
+2009,2,2010-01-13,cewqtr_01132010,,,2010-01-13,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01132010),
+2009,3,2010-04-01,cewqtr_04012010,,,2010-04-01,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_04012010),
+2009,4,2010-07-07,cewqtr_07072010,,,2010-07-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_07072010),
+2010,1,2010-10-19,cewqtr_10192010,,,2010-10-19,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_10192010),
+2010,2,2011-01-11,cewqtr_01112011,,,2011-01-11,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01112011),
+2010,3,2011-03-29,cewqtr_03292011,,,2011-03-29,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03292011),
+2010,4,2011-06-30,cewqtr_06302011,,,2011-06-30,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06302011),
+2011,1,2011-09-29,cewqtr_09292011,,,2011-09-29,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09292011),
+2011,2,2012-01-10,cewqtr_01102012,,,2012-01-10,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01102012),
+2011,3,2012-03-28,cewqtr_03282012,,,2012-03-28,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03282012),
+2011,4,2012-06-28,cewqtr_06282012,,,2012-06-28,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06282012),
+2012,1,2012-09-27,cewqtr_09272012,2012-09-27,2012-09-27,2012-09-27,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09272012),True
+2012,2,2013-01-08,cewqtr_01082013,2013-01-08,2013-01-08,2013-01-08,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_01082013),True
+2012,3,2013-03-28,cewqtr_03282013,2013-03-28,2013-03-28,2013-03-28,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03282013),True
+2012,4,2013-06-27,cewqtr_06272013,2013-06-27,2013-06-27,2013-06-27,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06272013),True
+2013,1,2013-09-26,cewqtr_09262013,2013-09-26,2013-09-26,2013-09-26,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09262013),True
+2013,2,2013-12-18,cewqtr_12182013,2013-12-18,2013-12-18,2013-12-18,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_12182013),True
+2013,3,2014-03-19,cewqtr_03192014,2014-03-19,2014-03-19,2014-03-19,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03192014),True
+2013,4,2014-06-19,cewqtr_06192014,2014-06-19,2014-06-19,2014-06-19,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06192014),True
+2014,1,2014-09-18,cewqtr_09182014,2014-09-18,2014-09-18,2014-09-18,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09182014),True
+2014,2,2014-12-18,cewqtr_12182014,2014-12-18,2014-12-18,2014-12-18,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_12182014),True
+2014,3,2015-03-19,cewqtr_03192015,2015-03-19,2015-03-19,2015-03-19,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03192015),True
+2014,4,2015-06-17,cewqtr_06172015,2015-06-17,2015-06-17,2015-06-17,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06172015),True
+2015,1,2015-09-17,cewqtr_09172015,2015-09-17,2015-09-17,2015-09-17,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09172015),True
+2015,2,2015-12-17,cewqtr_12172015,2015-12-17,2015-12-17,2015-12-17,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_12172015),True
+2015,3,2016-03-09,cewqtr_03092016,2016-03-09,2016-03-09,2016-03-09,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03092016),True
+2015,4,2016-06-08,cewqtr_06082016,2016-06-08,2016-06-08,2016-06-08,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06082016),True
+2016,1,2016-09-07,cewqtr_09072016,2016-09-07,2016-09-07,2016-09-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09072016),True
+2016,2,2016-12-07,cewqtr_12072016,2016-12-07,2016-12-07,2016-12-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_12072016),True
+2016,3,2017-03-07,cewqtr_03072017,2017-03-07,2017-03-07,2017-03-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03072017),True
+2016,4,2017-06-07,cewqtr_06072017,2017-06-07,2017-06-07,2017-06-07,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_06072017),True
+2017,1,2017-09-06,cewqtr_09062017,2017-09-06,2017-09-06,2017-09-06,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_09062017),True
+2017,2,2017-12-05,cewqtr_12052017,2017-12-05,2017-12-05,2017-12-05,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_12052017),True
+2017,3,2018-03-08,cewqtr_03082018,2018-03-08,2018-03-08,2018-03-08,news-release archive https://www.bls.gov/bls/news-release/cewqtr.htm (release date in archived file name cewqtr_03082018),True
+2017,4,2018-05-23,cewqtr_05232018,2018-05-23,2018-06-07,2018-06-07,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2018,1,2018-08-22,cewqtr_08222018,2018-08-22,2018-09-05,2018-09-05,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2018,2,2018-11-21,cewqtr_11212018,2018-11-21,2018-12-10,2018-12-10,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2018,3,2019-02-20,cewqtr_02202019,2019-02-20,2019-03-06,2019-03-06,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2018,4,2019-05-22,cewqtr_05222019,2019-05-22,2019-06-05,2019-06-05,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2019,1,2019-08-21,cewqtr_08212019,2019-08-21,2019-09-04,2019-09-04,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2019,2,2019-11-20,cewqtr_11202019,2019-11-20,2019-12-04,2019-12-04,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2019,3,2020-02-20,cewqtr_02202020,2020-02-20,2020-03-04,2020-03-04,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2019,4,2020-05-20,cewqtr_05202020,2020-05-20,2020-06-03,2020-06-03,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2020,1,2020-08-19,cewqtr_08192020,2020-08-19,2020-09-02,2020-09-02,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2020,2,2020-11-18,cewqtr_11182020,2020-11-18,2020-12-02,2020-12-02,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2020,3,2021-02-24,cewqtr_02242021,2021-02-24,2021-03-09,2021-03-09,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2020,4,2021-05-19,cewqtr_05192021,2021-05-19,2021-06-02,2021-06-02,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2021,1,2021-08-18,cewqtr_08182021,2021-08-18,2021-09-01,2021-09-01,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2021,2,2021-11-23,cewqtr_11232021,2021-11-23,2021-12-01,2021-12-01,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2021,3,2022-02-23,cewqtr_02232022,2022-02-23,2022-03-09,2022-03-09,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2021,4,2022-05-25,cewqtr_05252022,2022-05-25,2022-06-08,2022-06-08,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2022,1,2022-08-24,cewqtr_08242022,2022-08-24,2022-09-07,2022-09-07,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2022,2,2022-11-22,cewqtr_11222022,2022-11-22,2022-12-06,2022-12-06,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2022,3,2023-02-22,cewqtr_02222023,2023-02-22,2023-03-08,2023-03-08,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2022,4,2023-05-24,cewqtr_05242023,2023-05-24,2023-06-07,2023-06-07,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2023,1,2023-08-23,cewqtr_08232023,2023-08-23,2023-09-06,2023-09-06,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2023,2,2023-11-21,cewqtr_11212023,2023-11-21,2023-12-07,2023-12-07,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2023,3,2024-02-21,cewqtr_02212024,2024-02-21,2024-03-06,2024-03-06,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2023,4,2024-05-22,cewqtr_05222024,2024-05-22,2024-06-05,2024-06-05,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2024,1,2024-08-21,cewqtr_08212024,2024-08-21,2024-09-04,2024-09-04,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2024,2,2024-11-20,cewqtr_11202024,2024-11-20,2024-12-05,2024-12-05,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2024,3,2025-02-19,cewqtr_02192025,2025-02-19,2025-03-05,2025-03-05,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2024,4,2025-06-04,cewqtr_06042025,2025-06-04,2025-06-04,2025-06-04,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),True
+2025,1,,,2025-09-09,2025-09-09,2025-09-09,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2025,2,,,2025-12-19,2025-12-19,2025-12-19,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2025,3,,,2026-03-10,2026-03-10,2026-03-10,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2025,4,,,2026-06-02,2026-06-02,2026-06-02,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2026,1,,,2026-08-28,2026-08-28,2026-08-28,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2026,2,,,2026-12-02,2026-12-02,2026-12-02,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2026,3,,,2027-03-03,2027-03-03,2027-03-03,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2026,4,,,2027-05-27,2027-05-27,2027-05-27,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2027,1,,,2027-08-26,2027-08-26,2027-08-26,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),
+2027,2,,,2027-12-08,2027-12-08,2027-12-08,QCEW release calendar https://www.bls.gov/cew/release-calendar.htm (Full Data Release Date; one date from 2024Q4),

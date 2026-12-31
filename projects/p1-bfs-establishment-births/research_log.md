@@ -874,3 +874,13 @@ Implementation choices not dictated by the addendum (to be listed in the paper):
 **Verification:** an independent agent recomputed F1, F2 and F5 from the committed inputs with its own code (identical to machine precision) and F4 with an exact REML estimator (gains within 0.003 percentage points; no flag changes). It noted that the pre-stated "boundary" threshold does not detect boundary solutions with statsmodels' optimizer (exact REML puts the slope variance at zero at eight early lead-0 origins), so the paper will not claim none occurred; and that the conservative flag does not encode direction for two-sided tests, so every reported flag is read with its sign.
 
 **AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analysis and the verification; Claude wrote this entry. Not yet reviewed by the author.
+
+---
+
+## 2026-12-31: Addendum 6, item D1: strongest simple benchmark fixed (before any 2020+ result)
+
+The six simple benchmarks of item D1 were fitted for target quarters 2010Q1–2025Q4 (`src/analysis/run_addendum6_d_select.py`, helper `a6_d_models.py`) and compared on MSE over 2010–19 only (2,040 state-quarters). No metric for any target quarter from 2020 on was computed. MSE as % of the original benchmark's: (a) no-change 99.5; (b) no state indicators 95.2; (c) rolling 20 quarters 99.3; (d) excluding 2020–22 labels 100.0 (identical to the original before 2020Q4 by construction); (e) BIC-chosen order 101.5; **(f) two-step (national autoregression plus the benchmark on state deviations from national births growth) 88.9: selected.** This choice is committed before the rest of item D is run; the test-window statement of decision rule R1 will be made against (f) as well as the original benchmark.
+
+Choices not dictated by the addendum (to be listed in the paper): the national series in (f) is the BED national total (published in thousands, rounded; its YoY differs from that of the 51-state sum by 0.005 on average), its equation trained on all national rows with target quarter ≤ t − 3 (from 1995Q3); BIC compares orders on a common training sample and the chosen order is refit on its own sample; the rolling window is the 20 most recent target quarters ≤ t − 3. Data for item D2 (CES months 1–2 and QCEW private establishments, with QCEW release dates) were downloaded and prepared without examining any relationship with births; raw files and checksums under `data/raw/ces/2026-12-31/` and `data/raw/qcew/2026-12-31/` (git-ignored).
+
+**AI-use record:** a Claude subagent (Opus 5.5, via Claude Code) wrote and ran the code; Claude wrote this entry. Not yet reviewed by the author.

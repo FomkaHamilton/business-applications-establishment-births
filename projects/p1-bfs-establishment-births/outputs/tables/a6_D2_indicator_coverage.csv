@@ -1,0 +1,7 @@
+indicator,states,first,last,n_obs,n_missing_in_span
+CES SMU..05..01 monthly level,51,2005M1,2026M11,13413,0
+"CES months 1-2 average, YoY",51,2006Q1,2026Q4,4284,204
+"QCEW private establishments, level",51,2004Q1,2025Q4,4488,0
+"QCEW private establishments, YoY",51,2005Q1,2025Q4,4284,204
+ces_m12_yoy at target quarters 2006Q4-2025Q4 (model rows),51,2006Q4,2025Q4,3927,0
+qcew_estabs_yoy at target quarters 2006Q4-2025Q4 (model rows),51,2006Q4,2025Q4,3927,0
