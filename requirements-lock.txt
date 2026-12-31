@@ -1,6 +1,8 @@
 # Exact versions of every package (direct and indirect) installed from requirements.txt
 # with Python 3.12.10 on Windows, recorded 2026-11-04. For an exact replica:
 #   pip install -r requirements-lock.txt
+# arch==9.0.0 added 2026-12-31 (Addendum 6, item B2: Model Confidence Set).
+arch==9.0.0
 certifi==2026.10.23
 charset-normalizer==3.5.2
 cloudpickle==3.1.2
