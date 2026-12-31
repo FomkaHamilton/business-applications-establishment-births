@@ -51,6 +51,11 @@ WCB_DRAWS = 9_999
 _FIXEDB_CACHE: dict[int, np.ndarray] = {}
 
 
+def _ifloor(x: float) -> int:
+    """Floor that is robust to floating-point error (64 ** (1/3) = 3.9999999999999996)."""
+    return int(np.floor(x + 1e-9))
+
+
 # ------------------------------------------------------------ fixed-b
 
 def bartlett_lrv(x: np.ndarray, M: int) -> float:
@@ -142,8 +147,8 @@ def pooled_panel_test(R: pd.Series | np.ndarray, alternative: str) -> dict:
     m = float(x.mean())
     M = int(np.floor(np.sqrt(T)))
     b = M / T
-    nu = int(np.floor(0.4 * T ** (2 / 3)))
-    L = int(np.floor(T ** (1 / 3)))
+    nu = _ifloor(0.4 * T ** (2 / 3))
+    L = _ifloor(T ** (1 / 3))
     two = alternative != "greater"
     out = {"T": T, "pooled_mean": m, "fixedb_M": M, "fixedb_b": b, "ewc_nu": nu, "qtz_nw_lag": L}
 
@@ -248,6 +253,9 @@ def standard_comparison(df: pd.DataFrame, target: str, ref: str, model: str, kin
     # p-value must agree. The simulated limit lies ~0.01-0.03 below the
     # polynomial, so requiring both is the stricter reading.
     out["significant_conservative"] = bool(out["wcb_p"] < 0.05 and pt["fixedb_p"] < 0.05 and pt["fixedb_reject5"])
+    # The flag is direction-free for two-sided tests; a significant GAIN also needs a positive gain.
+    out["significant_gain"] = bool(out["significant_conservative"] and out["gain_pct"] > 0)
+    out["significant_loss"] = bool(out["significant_conservative"] and out["gain_pct"] < 0)
     return out
 
 
@@ -285,6 +293,6 @@ if __name__ == "__main__":
             sim, poly = fixedb_simulated_cv(b, two), kv_critical_value(b, two)
             rows.append({"T": T, "M": M, "b": b, "test": "two-sided" if two else "one-sided",
                          "simulated_cv5": sim, "polynomial_cv5": poly, "difference": sim - poly,
-                         "ewc_nu": int(np.floor(0.4 * T ** (2 / 3))), "qtz_nw_lag": int(np.floor(T ** (1 / 3)))})
+                         "ewc_nu": _ifloor(0.4 * T ** (2 / 3)), "qtz_nw_lag": _ifloor(T ** (1 / 3))})
             print(f"T={T:3d} M={M} b={b:.4f} {rows[-1]['test']}: simulated {sim:.3f} polynomial {poly:.3f} diff {sim - poly:+.3f}")
     pd.DataFrame(rows).to_csv(TABLE_DIR / "a6_B_fixedb_check.csv", index=False)

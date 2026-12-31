@@ -884,3 +884,30 @@ The six simple benchmarks of item D1 were fitted for target quarters 2010Q1–20
 Choices not dictated by the addendum (to be listed in the paper): the national series in (f) is the BED national total (published in thousands, rounded; its YoY differs from that of the 51-state sum by 0.005 on average), its equation trained on all national rows with target quarter ≤ t − 3 (from 1995Q3); BIC compares orders on a common training sample and the chosen order is refit on its own sample; the rolling window is the 20 most recent target quarters ≤ t − 3. Data for item D2 (CES months 1–2 and QCEW private establishments, with QCEW release dates) were downloaded and prepared without examining any relationship with births; raw files and checksums under `data/raw/ces/2026-12-31/` and `data/raw/qcew/2026-12-31/` (git-ignored).
 
 **AI-use record:** a Claude subagent (Opus 5.5, via Claude Code) wrote and ran the code; Claude wrote this entry. Not yet reviewed by the author.
+
+---
+
+## 2026-12-31: Addendum 6, items B (pre-specified inference) and C (robustness of the over-time pattern)
+
+**Item B** (`src/analysis/run_addendum6_b.py`; tables `a6_B1_*`, `a6_B2_*`, `a6_B3_*`), on the committed forecasts:
+
+- **Pooled panel test, test window.** All applications, Clark–West: h = 0 gain 0.10% (wild bootstrap p 0.485, fixed-b p 0.491); h = 3 gain 6.26% (0.067; 0.155; EWC 0.222; QTZ original 0.103). Squared-error gains −2.95% (h = 0) and +1.60% (h = 3), not significant. Elastic net (the best machine-learning model) Clark–West: bootstrap p 0.048, fixed-b p 0.114, Holm-adjusted 0.143 and 0.342. Nothing is significant under the conservative reading after Holm.
+- **Decision rule R1, original benchmark:** no significant test-window gain for all applications at h = 0 or 3. Minimum detectable gains (80% power, squared error): 7.3% (h = 0) and 11.6% (h = 3), both larger than the 2010–19 gains (2.65% and 0.82%). The second leg of R1 (strongest simple benchmark) comes from item D.
+- **Over time:** in 2010–19 the Clark–West test is significant under the conservative reading for every series at leads 0–3 (all applications h = 0: gain 7.69%, fixed-b p 0.001); squared-error gains of the narrower series are significant at short leads, those of all applications are not. No positive gain is significant in 2023–25 or 2022–25.
+- **Model Confidence Set (90%):** every model is in the set, in the test window (11 models) and in 2010–19 (7 models; see Addendum 6, dated note 3).
+- **2020–21:** reported with t(G − 1) and pooled-test p-values only (B3).
+
+**Item C** (`src/analysis/run_addendum6_c.py`; tables `a6_C1_*` … `a6_C5_*`):
+
+- **C1:** 2021Q2 is the largest-contributing quarter in 2020–21 for all nine models (59–92% of the period's net gain).
+- **C2, Fluctuation test:** no rejection for any of the five tests (largest statistic 2.35 against the critical value 3.012). The Bonferroni check failed; see Addendum 6, dated note 4.
+- **C3, targets without the 2020 base effect:** quarter-on-quarter SA target: gains within ±0.9% in every period, none significant. Eight-quarter target: larger gains (all applications h = 0: 5.6% in 2010–19, 22.2% in 2020–21, 8.1% in 2023–25), squared-error gains not significant under the conservative reading. Its p-values may understate uncertainty, since eight-quarter changes overlap by seven quarters while the variance bandwidths were set for four-quarter overlap.
+- **C4, exclusions:** 7 of 225 gains change sign. Most relevant: with Tennessee dropped, the test-window h = 3 squared-error gain of all applications goes from +1.60% to −0.16% (R5 input).
+- **C5, 2008Q3–2009Q4 (descriptive):** all applications −7.6% (h = 0) and −5.2% (h = 3); the narrower series +13–15% at h = 3.
+- **Decision rule R2:** (a) fails (no Fluctuation rejection); (b) holds under both alternative targets; (c) fails for all applications (it holds for the narrower series at h = 3; the rule does not name a series, and the outcome does not depend on it because (a) fails). Outcome: the paper says the over-time variation is concentrated in a few quarters and is consistent with a base effect of year-over-year targets; it does not use "episodic".
+
+**Changes after the first run** (before commit, from the verification reviews; no number in a row present in both runs changed): the shared module gained `significant_gain` / `significant_loss` columns and a floor-rounding fix (T = 64 bandwidth); item B dropped Clark–West rows for the non-nested random forest, gradient boosting and combination and added absolute error to the over-time comparisons. Items C and F were re-run with the updated module; their numbers are unchanged.
+
+**Verification:** independent agents recomputed the key numbers of both items with their own code (machine precision, except simulated fixed-b p-values within Monte Carlo error) and reviewed both scripts against the addendum. Verifier findings recorded in the dated notes of Addendum 6. The C verifier also checked the eight-quarter design for look-ahead by refitting with all births after t − 3 removed at every origin: forecasts unchanged.
+
+**AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analyses and the verifications; Claude made the post-review fixes and wrote this entry. Not yet reviewed by the author.

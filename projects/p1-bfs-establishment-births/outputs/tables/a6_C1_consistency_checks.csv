@@ -1,0 +1,6 @@
+check,rows_matched,rows_expected,max_abs_diff
+"phase5x vs rq2_predictions.csv: rows, actuals, benchmark (and BA)",3264.0,3264.0,0.0
+"phase5x vs a5_E_pbf_predictions.csv: rows, actuals, benchmark (and BA)",3264.0,3264.0,0.0
+c3_feature_max_diff,,,2.220446049250313e-16
+c3_forecast_max_diff,,,2.220446049250313e-15
+c4_testwindow_max_diff,,,0.0

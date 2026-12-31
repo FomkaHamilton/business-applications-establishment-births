@@ -1,0 +1,23 @@
+window,model,in_model_set,T_quarters,mean_quarterly_mse,elimination_order,mcs_pvalue,in_mcs90,excluded_reason,call,arch_version
+test 2023-25,gb,True,12,0.03327740422646727,1.0,0.3243,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,econ_h2,True,12,0.032392275492381495,2.0,0.5334,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,rf,True,12,0.03260292549355697,3.0,0.8177,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,econ_h0,True,12,0.033285408284898,4.0,0.8177,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,econ_h3,True,12,0.03181255749597387,5.0,0.8177,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,econ_h1,True,12,0.032622016219062626,6.0,0.8391,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,naive,True,12,0.032847318982406136,7.0,0.8671,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,econ_h4,True,12,0.03207746714289137,8.0,0.8671,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,benchmark,True,12,0.03233099599170696,9.0,0.8671,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,elasticnet,True,12,0.03158254278636262,10.0,0.8671,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+test 2023-25,combo,True,12,0.03137386658918042,11.0,1.0,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,benchmark,True,40,0.02296670733597214,1.0,0.6352,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,econ_h4,True,40,0.02292493079948989,2.0,0.6663,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,econ_h2,True,40,0.022566103275794808,3.0,0.6663,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,econ_h3,True,40,0.022778626763337077,4.0,0.6663,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,econ_h0,True,40,0.02235853079058527,5.0,0.7423,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,naive,True,40,0.022844267499695974,6.0,0.7423,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,econ_h1,True,40,0.022082569217478455,7.0,1.0,True,,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,elasticnet,False,40,,,,,ML models were run only in the 2023-25 test window; no committed 2010-19 predictions,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,rf,False,40,,,,,ML models were run only in the 2023-25 test window; no committed 2010-19 predictions,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,gb,False,40,,,,,ML models were run only in the 2023-25 test window; no committed 2010-19 predictions,"arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
+2010-19,combo,False,40,,,,,"combination = (econ_h3 + best ML)/2; needs the ML forecast, not available for 2010-19","arch.bootstrap.MCS(losses, size=0.1, reps=10000, block_size=3, method='R', bootstrap='stationary', seed=20261231); .compute()",9.0.0
