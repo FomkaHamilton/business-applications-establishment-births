@@ -20,6 +20,7 @@ Usage:
 """
 
 import hashlib
+import io
 import sys
 from pathlib import Path
 
@@ -150,17 +151,47 @@ def make_forecasts() -> pd.DataFrame:
     return out[order].sort_values(["year", "quarter", "training", "model", "geo"]).reset_index(drop=True)
 
 
+def compare_to_frozen(path: Path, recomputed: pd.DataFrame, rtol: float = 1e-9, atol: float = 1e-12) -> str | None:
+    """Full-frame check of recomputed forecasts against a frozen file
+    (Addendum 6, item G; the check used to cover numeric columns only).
+    The recomputed frame is passed through the same CSV writer and reader as
+    the frozen file, then every column is compared in order: column names,
+    shape, dtypes, and values -- non-float columns exactly, float columns
+    with identical missing cells and within rtol/atol (floating-point noise
+    from re-estimation, ~1e-15). Returns None if they match, else a reason."""
+    committed = pd.read_csv(path)
+    current = pd.read_csv(io.StringIO(recomputed.to_csv(index=False)))
+    if list(committed.columns) != list(current.columns):
+        return "columns differ"
+    if committed.shape != current.shape:
+        return f"shape {current.shape} vs frozen {committed.shape}"
+    worst = 0.0
+    for col in committed.columns:
+        a, b = committed[col], current[col]
+        if a.dtype != b.dtype:
+            return f"column {col}: dtype {b.dtype} vs frozen {a.dtype}"
+        if pd.api.types.is_float_dtype(a):
+            x, y = a.to_numpy(float), b.to_numpy(float)
+            if not np.array_equal(np.isnan(x), np.isnan(y)):
+                return f"column {col}: missing cells differ"
+            if not np.allclose(x, y, rtol=rtol, atol=atol, equal_nan=True):
+                return f"column {col}: values differ (max abs diff {np.nanmax(np.abs(x - y)):.3g})"
+            if np.isfinite(x).any():
+                worst = max(worst, float(np.nanmax(np.abs(x - y))))
+        elif not a.equals(b):
+            return f"column {col}: values differ"
+    print(f"  full-frame check: all {committed.shape[1]} columns and {committed.shape[0]:,} rows match "
+          f"(largest float difference {worst:.2g})")
+    return None
+
+
 def main() -> None:
     forecasts = make_forecasts()
     if OUT_FILE.exists():
-        committed = pd.read_csv(OUT_FILE)
-        same = (list(committed.columns) == list(forecasts.columns) and committed.shape == forecasts.shape
-                and np.allclose(committed.select_dtypes("number").to_numpy(float),
-                                forecasts.select_dtypes("number").to_numpy(float),
-                                rtol=1e-9, atol=1e-12, equal_nan=True))
-        if not same:
+        problem = compare_to_frozen(OUT_FILE, forecasts)
+        if problem is not None:
             raise RuntimeError(f"Recomputed forecasts differ from the committed pre-registered file "
-                               f"{OUT_FILE}. It has NOT been overwritten.")
+                               f"{OUT_FILE} ({problem}). It has NOT been overwritten.")
         print(f"  recomputed forecasts match the committed pre-registered file; left untouched")
         return
 

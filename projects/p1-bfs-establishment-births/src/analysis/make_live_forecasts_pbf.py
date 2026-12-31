@@ -30,7 +30,7 @@ import hashlib
 import numpy as np
 import pandas as pd
 
-from make_live_forecasts import EXCLUDED_YEARS, OUT_DIR, consistency_check, feature_panel
+from make_live_forecasts import EXCLUDED_YEARS, OUT_DIR, compare_to_frozen, consistency_check, feature_panel
 from make_live_forecasts import OUT_FILE as A3_FILE
 from run_addendum5 import quarterly_yoy_lags
 from run_phase5_evaluation import (
@@ -126,14 +126,10 @@ def make_forecasts() -> pd.DataFrame:
 def main() -> None:
     forecasts = make_forecasts()
     if OUT_FILE.exists():
-        committed = pd.read_csv(OUT_FILE)
-        same = (list(committed.columns) == list(forecasts.columns) and committed.shape == forecasts.shape
-                and np.allclose(committed.select_dtypes("number").to_numpy(float),
-                                forecasts.select_dtypes("number").to_numpy(float),
-                                rtol=1e-9, atol=1e-12, equal_nan=True))
-        if not same:
+        problem = compare_to_frozen(OUT_FILE, forecasts)  # full frame (Addendum 6, item G)
+        if problem is not None:
             raise RuntimeError(f"Recomputed forecasts differ from the committed pre-registered file "
-                               f"{OUT_FILE}. It has NOT been overwritten.")
+                               f"{OUT_FILE} ({problem}). It has NOT been overwritten.")
         print("  recomputed forecasts match the committed pre-registered file; left untouched")
         return
 

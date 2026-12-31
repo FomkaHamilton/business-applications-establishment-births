@@ -130,12 +130,14 @@ def direct_vs_ba(sub: pd.DataFrame, label: str, h: int) -> dict:
     wcb = wild_cluster_bootstrap(d.to_numpy(), qtr.to_numpy(), "two-sided")
     ba_mse = float(((s[TARGET] - s[ref]) ** 2).mean())
     pct = 100 / ba_mse
+    ok = not tw["fallback"]  # Addendum 6, item G: no two-way interval after a fallback
     return {
         "series": label, "lead": h, "n_quarters": qtr.nunique(),
         "diff_pct_of_BA_model_mse": d.mean() * pct,
-        "ci95_low_pct": (d.mean() - 1.96 * tw["se"]) * pct,
-        "ci95_high_pct": (d.mean() + 1.96 * tw["se"]) * pct,
+        "ci95_low_pct": (d.mean() - 1.96 * tw["se"]) * pct if ok else np.nan,
+        "ci95_high_pct": (d.mean() + 1.96 * tw["se"]) * pct if ok else np.nan,
         "two_way_p": 2 * (1 - norm.cdf(abs(tw["t_stat"]))),
+        "two_way_fallback": tw["fallback"],
         "wcb_quarter_p": wcb["p"],
         "share_states_series_better": float((d.groupby(s["geo"]).mean() > 0).mean()),
     }

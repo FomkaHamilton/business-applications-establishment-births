@@ -332,13 +332,22 @@ def two_way_cluster_test(loss_diff: pd.Series, cluster1: pd.Series, cluster2: pd
     """Cameron, Gelbach & Miller two-way cluster-robust SE for a mean:
     Var = Var_cluster1 + Var_cluster2 - Var_HC1. Here cluster1 = state
     (serial correlation within a state) and cluster2 = quarter (common
-    shocks across states in the same quarter)."""
+    shocks across states in the same quarter).
+
+    Addendum 6, item G: if the two-way variance is not positive, the larger
+    of the two one-way variances is used instead and the result is flagged
+    ("fallback"); callers then leave confidence intervals and detectable
+    effects missing. (Before this fix the variance was floored at zero,
+    giving a missing t-statistic and a zero-width interval.)"""
     X = np.ones((len(loss_diff), 1))
     y = np.asarray(loss_diff, float)
-    v1 = sm.OLS(y, X).fit(cov_type="cluster", cov_kwds={"groups": np.asarray(cluster1)}).cov_params()
-    v2 = sm.OLS(y, X).fit(cov_type="cluster", cov_kwds={"groups": np.asarray(cluster2)}).cov_params()
-    v0 = sm.OLS(y, X).fit(cov_type="HC1").cov_params()
-    var_2way = max(np.asarray(v1)[0, 0] + np.asarray(v2)[0, 0] - np.asarray(v0)[0, 0], 0.0)
+    v1 = float(sm.OLS(y, X).fit(cov_type="cluster", cov_kwds={"groups": np.asarray(cluster1)}).cov_params()[0, 0])
+    v2 = float(sm.OLS(y, X).fit(cov_type="cluster", cov_kwds={"groups": np.asarray(cluster2)}).cov_params()[0, 0])
+    v0 = float(sm.OLS(y, X).fit(cov_type="HC1").cov_params()[0, 0])
+    var_2way = v1 + v2 - v0
+    fallback = not var_2way > 0
+    if fallback:
+        var_2way = max(v1, v2)
     se = float(np.sqrt(var_2way))
     mean_diff = float(y.mean())
     return {
@@ -348,6 +357,7 @@ def two_way_cluster_test(loss_diff: pd.Series, cluster1: pd.Series, cluster2: pd
         "mean_loss_diff": mean_diff,
         "se": se,
         "t_stat": mean_diff / se if se > 0 else np.nan,
+        "fallback": bool(fallback),
     }
 
 
@@ -440,16 +450,19 @@ def compare_to_benchmark(
         "two_way_se": two_way["se"],
         "two_way_t": two_way["t_stat"],
         "two_way_p": p_of(two_way["t_stat"]),
+        "two_way_fallback": two_way["fallback"],  # Addendum 6, item G
         "wcb_quarter_p": wcb["p"],
     }
     if kind == "mse":
         # Detectable-effect quantities (Addendum 1, Analysis C), as % of
-        # the benchmark's MSE. Positive = model more accurate.
+        # the benchmark's MSE. Positive = model more accurate. Missing when
+        # the two-way variance fell back to a one-way variance (item G).
         pct = 100 / bench_mse
+        ok = not two_way["fallback"]
         row.update({
-            "ci95_low_pct": (d.mean() - 1.96 * two_way["se"]) * pct,
-            "ci95_high_pct": (d.mean() + 1.96 * two_way["se"]) * pct,
-            "mde80_pct": 2.80 * two_way["se"] * pct,
+            "ci95_low_pct": (d.mean() - 1.96 * two_way["se"]) * pct if ok else np.nan,
+            "ci95_high_pct": (d.mean() + 1.96 * two_way["se"]) * pct if ok else np.nan,
+            "mde80_pct": 2.80 * two_way["se"] * pct if ok else np.nan,
             "wcb_ci95_low_pct": wcb["ci_low"] * pct,
             "wcb_ci95_high_pct": wcb["ci_high"] * pct,
         })
@@ -476,13 +489,16 @@ def performance_table(merged: pd.DataFrame, target_col: str = TARGET) -> pd.Data
 
 
 def holm_bonferroni(pvalues: dict[str, float]) -> dict[str, float]:
-    items = sorted(pvalues.items(), key=lambda kv: kv[1])
+    """Holm adjustment. Missing p-values are dropped from the family and
+    returned as missing (Addendum 6, item G); before this fix they were
+    counted in the family size and sorted unpredictably."""
+    items = sorted(((k, p) for k, p in pvalues.items() if pd.notna(p)), key=lambda kv: kv[1])
     m = len(items)
     adjusted, running_max = {}, 0.0
     for i, (name, p) in enumerate(items):
         running_max = max(running_max, min((m - i) * p, 1.0))
         adjusted[name] = running_max
-    return adjusted
+    return {name: adjusted.get(name, np.nan) for name in pvalues}
 
 
 def primary_holm(comparisons: pd.DataFrame) -> pd.DataFrame:

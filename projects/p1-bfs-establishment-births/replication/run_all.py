@@ -47,6 +47,18 @@ PIPELINE = [
     "src/analysis/run_addendum5.py",  # Addendum 5: revision analyses (not pre-specified, except item A)
     "src/analysis/make_live_forecasts_pbf.py",  # Addendum 5, item F: checks the frozen forecasts, never overwrites
     "src/analysis/make_paper_figures.py",  # manuscript figures (presentation only)
+    # Addendum 6 (responses to the pre-submission audit). Items D2 and E read
+    # raw downloads cached under data/raw/<source>/<date>/ (checked against
+    # SHA256SUMS.txt there) and download only files that are missing; E1's
+    # BFS file of 2026-12-29 cannot be re-downloaded (data/MANIFEST.md, Sec. 7).
+    "src/analysis/a6_inference.py",  # shared inference; writes the fixed-b check (a6_B_fixedb_check.csv)
+    "src/analysis/run_addendum6_b.py",  # B1-B3: completing the pre-specified inference
+    "src/analysis/run_addendum6_c.py",  # C1-C5: robustness of the over-time pattern
+    "src/analysis/run_addendum6_f.py",  # F1, F2, F4, F5: state versus national information
+    "src/analysis/run_addendum6_d_select.py",  # D1 benchmark selection; D2 indicator data (CES, QCEW)
+    "src/analysis/run_addendum6_d.py",  # D1-D4 comparisons and F3
+    "src/analysis/run_addendum6_e.py",  # E1-E3: data vintages (BFS Dec 2026, ALFRED, BED news releases)
+    "src/analysis/run_addendum6_g.py",  # G: machine-learning tuning sensitivity
 ]
 
 

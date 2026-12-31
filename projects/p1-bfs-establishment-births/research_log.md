@@ -943,3 +943,21 @@ Run as specified (`src/analysis/run_addendum6_e.py`, downloads in `a6_e_fetch.py
 **Verification:** an independent agent verified every checksum, re-downloaded 5 ALFRED files and 2 BLS releases (byte-identical), rebuilt the vintage map for all four series and 27 target quarters (identical), found no vintage leakage, reproduced E1 and E2 exactly with its own code, confirmed the internet-sales explanation (break at target 2024Q4), and found the 2013Q1 value in BLS's own Table 8. Fixed before commit (no number changed): the E3 summary adds rows excluding 2013–14 and the zero-by-construction 2025; the real-time comparison table carries direction-aware flags; the December BFS file is checked by its SHA-256 instead of being copied from a session folder. Dated note 10 added to Addendum 6.
 
 **AI-use record:** Claude subagents (Opus 5.5, via Claude Code) wrote and ran the analysis and the verification; Claude made the fixes and wrote this entry. Not yet reviewed by the author.
+
+---
+
+## 2026-12-31: Addendum 6, item G (implementation fixes); full pipeline re-run
+
+From the audit's code review, applied to the existing scripts:
+
+- **Two-way variance:** when the two-way clustered variance is not positive, the larger one-way variance is used and the row is flagged (`two_way_fallback`); confidence intervals and detectable effects are then left missing (`run_phase5_evaluation.py`, `run_addendum5.py`, `run_rq2.py`). It did not trigger in any committed comparison.
+- **Holm:** missing p-values are dropped from the family. No committed family contained one.
+- **Frozen-file guards** (`make_live_forecasts.py`, `make_live_forecasts_pbf.py`) now compare every column, dtype and cell of the recomputed forecasts with the frozen files, not only numeric columns. The frozen files are unchanged (SHA-256 re-verified).
+- **Gap-aware Newey–West** for the 2022–25 versus 2010–19 change tests (Addendum 5 item C), reported in new columns alongside the original: p-values move by −0.012 to +0.020; no decision at 5% changes, raw or Holm-adjusted.
+- **Machine-learning tuning sensitivity** (`run_addendum6_g.py`, `a6_G_ml_retuned.csv`): re-tuned with labels through 2022Q2 only (what the real-time rule allows at the first test origin), the elastic net's test-window gain is +1.45% (committed +2.31%), Clark–West bootstrap p 0.057 (committed 0.048); the combination +2.55% (+2.96%). Nothing is significant under the conservative reading with either tuning. Reported as a sensitivity row in Appendix Table A1.
+- **Housekeeping:** `data/MANIFEST.md` adds checksums for the 24 BED lookup files and a new Section 7 for the Addendum 6 raw data (BFS 29 December 2026, CES, QCEW, ALFRED, archived BED releases), corrects the BED file's row count wording and size, and records that `clean_bfs.py` sets Census's D/NA/S flags to missing (none of the four application series is flagged). A wrong cross-reference in `run_addendum5.py` is fixed.
+- **Pipeline:** `replication/run_all.py` now runs the eight Addendum 6 scripts after the existing steps (20 steps).
+
+**Check:** the full pipeline was re-run from the committed processed data (20 steps, 12.8 minutes). Every number in the 109 previously committed tables is unchanged (largest difference 1.1e-14; a run-time column in `a6_F4_origins.csv` aside); 15 tables gained the new flag or gap-aware columns; all 23 figures are byte-identical; both frozen forecast files are byte-identical.
+
+**AI-use record:** a Claude subagent (Opus 5.5, via Claude Code) made the code changes and the manifest update; Claude reviewed the diff, ran the pipeline and the checks, and wrote this entry. Not yet reviewed by the author.

@@ -8,7 +8,7 @@ No API key is required for the flat-file bulk download (the registered,
 rate-limited BLS API is not used).
 
 These are BLS's full time-series flat files for the "bd" (Business
-Employment Dynamics) survey. `bd.data.1.AllItems` (~205 MB as of
+Employment Dynamics) survey. `bd.data.1.AllItems` (~253.5 MB as of
 2026-10-14) contains every published BED series: all geography,
 industry, size class, data class, rate/level, and seasonal adjustment
 combinations. `bd.series` (~5.6 MB) is the series directory: one row per

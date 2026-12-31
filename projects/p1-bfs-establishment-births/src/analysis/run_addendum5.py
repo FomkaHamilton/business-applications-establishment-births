@@ -9,7 +9,8 @@ in make_live_forecasts_pbf.py.
   B. Periods 2010-19, 2020-21, 2022 and 2023-25 (2022 descriptive only).
   C. Tests of change: quarterly cross-state mean loss differentials regressed
      on period indicators, Newey-West (3 lags); Holm within statistic and
-     contrast.
+     contrast. The two-period 2022-25 vs 2010-19 contrast also gets a
+     gap-aware Newey-West p-value (Addendum 6, item G), alongside.
   D. Inference robustness: t(G-1) references for the clustered tests;
      Diebold-Mariano/Clark-West tests on quarterly means with Newey-West
      (3 lags) and the Harvey-Leybourne-Newbold correction.
@@ -58,7 +59,7 @@ TEST_MODELS = ["benchmark", "econ_h0", "econ_h1", "econ_h2", "econ_h3", "econ_h4
 NW_LAGS = 3   # year-over-year targets overlap for up to three quarters
 HLN_H = 4     # horizon used in the Harvey-Leybourne-Newbold correction
 P_COLS = ["two_way_p", "wcb_p", "ci95_low_pct", "ci95_high_pct", "wcb_ci95_low_pct", "wcb_ci95_high_pct",
-          "two_way_below_one_way"]
+          "two_way_below_one_way", "two_way_fallback"]
 
 
 # ---------------------------------------------------------------- helpers
@@ -97,21 +98,23 @@ def compare(df: pd.DataFrame, ref_col: str, model_col: str, kind: str, descripti
     tw = two_way_cluster_test(d, df["geo"], qtr)
     one_way_se = min(cluster_robust_loss_test(d, df["geo"])["se"], cluster_robust_loss_test(d, qtr)["se"])
     wcb = wild_cluster_bootstrap(d.to_numpy(), qtr.to_numpy(), "two-sided")
+    ok = not tw["fallback"]  # Addendum 6, item G: no two-way interval after a fallback
     out.update({
         "two_way_below_one_way": bool(tw["se"] < one_way_se),
         "two_way_p": 2 * (1 - norm.cdf(abs(tw["t_stat"]))),
         "wcb_p": wcb["p"],
-        "ci95_low_pct": (d.mean() - 1.96 * tw["se"]) * pct,
-        "ci95_high_pct": (d.mean() + 1.96 * tw["se"]) * pct,
+        "ci95_low_pct": (d.mean() - 1.96 * tw["se"]) * pct if ok else np.nan,
+        "ci95_high_pct": (d.mean() + 1.96 * tw["se"]) * pct if ok else np.nan,
         "wcb_ci95_low_pct": wcb["ci_low"] * pct,
         "wcb_ci95_high_pct": wcb["ci_high"] * pct,
+        "two_way_fallback": tw["fallback"],
     })
     return out
 
 
 def blank_p(row: dict) -> dict:
     for k in ["naive_p", "state_cluster_p", "quarter_cluster_p", "two_way_se", "two_way_t", "two_way_p",
-              "wcb_quarter_p", "ci95_low_pct", "ci95_high_pct", "mde80_pct", "wcb_ci95_low_pct", "wcb_ci95_high_pct"]:
+              "two_way_fallback", "wcb_quarter_p", "ci95_low_pct", "ci95_high_pct", "mde80_pct", "wcb_ci95_low_pct", "wcb_ci95_high_pct"]:
         if k in row:
             row[k] = np.nan
     return row
@@ -242,6 +245,29 @@ def item_b(over: pd.DataFrame) -> pd.DataFrame:
 
 # ---------------------------------------------------------------- C
 
+def gap_aware_nw(y: pd.Series, X: pd.DataFrame, qd: pd.Series, maxlags: int = NW_LAGS) -> pd.DataFrame:
+    """OLS with a gap-aware Newey-West (Bartlett, weights 1 - k/(maxlags+1))
+    variance: the lag-k autocovariance uses only pairs of observations whose
+    quarters are exactly k apart, so 2019Q4 and 2022Q1 are not treated as
+    adjacent (Addendum 6, item G). No small-sample correction, as in
+    statsmodels' HAC; on a sample without gaps it equals statsmodels' result
+    (checked in change_tests). Returns coef, se and two-sided normal p."""
+    Xa, ya = X.to_numpy(float), np.asarray(y, float)
+    xtx_inv = np.linalg.inv(Xa.T @ Xa)
+    beta = xtx_inv @ Xa.T @ ya
+    g = Xa * (ya - Xa @ beta)[:, None]
+    S = g.T @ g
+    pos = {int(q): i for i, q in enumerate(np.asarray(qd))}
+    for k in range(1, maxlags + 1):
+        pairs = [(i, pos[int(q) - k]) for i, q in enumerate(np.asarray(qd)) if int(q) - k in pos]
+        if pairs:
+            i, j = map(np.array, zip(*pairs))
+            G = g[i].T @ g[j]
+            S += (1 - k / (maxlags + 1)) * (G + G.T)
+    se = np.sqrt(np.diag(xtx_inv @ S @ xtx_inv))
+    return pd.DataFrame({"coef": beta, "se": se, "p": 2 * norm.sf(np.abs(beta / se))}, index=X.columns)
+
+
 def change_tests(over: pd.DataFrame, labels: list[str], family: str) -> pd.DataFrame:
     base = period_rows(over, 2010, 2019)
     bench_mse_base = float(((base[TARGET] - base["pred_benchmark"]) ** 2).mean())
@@ -266,12 +292,23 @@ def change_tests(over: pd.DataFrame, labels: list[str], family: str) -> pd.DataF
                 qq = q[(q["year"] <= 2019) | (q["year"] >= 2022)]
                 X2 = pd.DataFrame({"const": 1.0, "late": (qq["year"] >= 2022).astype(float)})
                 r2 = sm.OLS(qq["y"], X2).fit(cov_type="HAC", cov_kwds={"maxlags": NW_LAGS})
+                # Addendum 6, item G: gap-aware Newey-West alongside the original,
+                # which treats 2019Q4 and 2022Q1 as adjacent. Check first that the
+                # gap-aware code reproduces statsmodels when the gap is ignored.
+                qd_qq = qdate(qq["year"], qq["quarter"])
+                naive = gap_aware_nw(qq["y"], X2, pd.Series(np.arange(len(qq))))
+                if not np.allclose(naive["se"].to_numpy(), r2.bse.to_numpy(), rtol=1e-10, atol=0):
+                    raise RuntimeError("gap-aware Newey-West does not reproduce statsmodels' HAC without gaps")
+                ga = gap_aware_nw(qq["y"], X2, qd_qq)
                 rows.append({"family": family, "series": s, "lead": h, "statistic": kind,
                              "contrast": "2022-25 vs 2010-19 (two periods only)",
                              "base_mean_pct": r2.params["const"], "change_pct": r2.params["late"],
-                             "se_pct": r2.bse["late"], "p": r2.pvalues["late"], "n_quarters": len(qq)})
+                             "se_pct": r2.bse["late"], "p": r2.pvalues["late"], "n_quarters": len(qq),
+                             "se_pct_gap_aware_nw": ga.loc["late", "se"], "p_gap_aware_nw": ga.loc["late", "p"]})
     out = pd.DataFrame(rows)
-    return add_holm(out, ["family", "statistic", "contrast"], ["series", "lead"], "p", "p_holm")
+    out = add_holm(out, ["family", "statistic", "contrast"], ["series", "lead"], "p", "p_holm")
+    return add_holm(out, ["family", "statistic", "contrast"], ["series", "lead"], "p_gap_aware_nw",
+                    "p_holm_gap_aware_nw")
 
 
 # ---------------------------------------------------------------- D
@@ -308,7 +345,7 @@ def item_d(test: pd.DataFrame, over: pd.DataFrame, b_table: pd.DataFrame) -> Non
 # ---------------------------------------------------------------- E
 
 def pbf_vs_actual(bfs: pd.DataFrame, pbf: pd.DataFrame, states: list[str]) -> None:
-    """Descriptive check behind item E's caveat (Addendum 5, implementation note 5):
+    """Descriptive check behind item E's caveat (Addendum 5, item E, "Caveat stated in the paper"):
     the file holds projections even for months whose actual formations within
     four quarters (BF_BF4Q) are published. Where both exist, compare them."""
     act = bfs[(bfs["series"] == "BF_BF4Q") & (bfs["seasonal_adj"] == NSA) & bfs["geo"].isin(states)]
